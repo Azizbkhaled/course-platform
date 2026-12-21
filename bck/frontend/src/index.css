@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Our design tokens: font, colors and the easing curve used by every transition.
+   Palette 60 / 30 / 10: midnight black (backgrounds), pure white (cards, text), lime (accent) */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-midnight: #0b0f19;
+  --color-midnight-light: #151b2b;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent; /* no grey flash when tapping on a phone */
+}
+
+body {
+  @apply min-h-dvh bg-midnight text-white antialiased;
+}
+
+/* Buttons and links react immediately on touch screens (no 300ms delay) */
+button, a {
+  touch-action: manipulation;
+}
+
+/* Numbers keep the same width, so stats don't "jump" when they change */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
